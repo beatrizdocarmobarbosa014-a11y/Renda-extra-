@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renda Extra — Plano Personalizado com IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{
+  --green:#1D9E75;--green-dark:#0F6E56;--green-deeper:#085041;
+  --green-light:#E1F5EE;--green-mid:#9FE1CB;
+  --text:#1a1a1a;--text-sec:#555;--text-hint:#888;
+  --bg:#fff;--bg-sec:#f7f8f6;--bg-ter:#f0f2ef;
+  --border:#e2e6e0;--border-sec:#c8cfc4;
+  --radius:12px;--radius-sm:8px;--radius-lg:16px;
+  --font:'Sora',sans-serif;
+  --shadow:0 2px 16px rgba(0,0,0,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+.wrap{max-width:700px;margin:0 auto;padding:2rem 1.25rem}
+
+/* NAV */
+.topbar{background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:.85rem 1.25rem}
+.topbar-inner{max-width:700px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.logo-txt{font-size:16px;font-weight:600;color:var(--green-deeper)}
+.logo-txt span{color:var(--green)}
+.badge-nav{background:var(--green-light);color:var(--green-deeper);font-size:11px;font-weight:500;padding:4px 10px;border-radius:99px}
+
+/* HERO */
+.hero{text-align:center;padding:3rem 1rem 2.5rem;background:linear-gradient(160deg,#f0faf5 0%,#fff 60%);border-radius:var(--radius-lg);border:1px solid var(--green-light);margin-bottom:2rem}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--green-light);color:var(--green-deeper);font-size:12px;font-weight:500;padding:5px 14px;border-radius:99px;margin-bottom:1.25rem}
+.hero h1{font-size:clamp(22px,5vw,32px);font-weight:600;color:var(--text);line-height:1.3;margin-bottom:.85rem}
+.hero h1 span{color:var(--green)}
+.hero p{font-size:16px;color:var(--text-sec);line-height:1.7;max-width:520px;margin:0 auto 2rem}
+.price-wrap{display:inline-block;background:#fff;border:2px solid var(--green);border-radius:var(--radius);padding:1.25rem 2rem;margin-bottom:1.75rem;box-shadow:var(--shadow)}
+.price-old{font-size:13px;color:var(--text-hint);text-decoration:line-through;margin-bottom:4px}
+.price-new{font-size:40px;font-weight:600;color:var(--green);line-height:1}
+.price-desc{font-size:13px;color:var(--text-sec);margin-top:6px}
+.cta{background:var(--green);color:#fff;border:none;border-radius:var(--radius);padding:15px 40px;font-size:16px;font-weight:600;cursor:pointer;font-family:var(--font);transition:background .2s,transform .1s;display:inline-flex;align-items:center;gap:8px;width:100%;max-width:340px;justify-content:center}
+.cta:hover{background:var(--green-dark);transform:translateY(-1px)}
+.cta:active{transform:scale(.98)}
+.guarantee{font-size:13px;color:var(--text-hint);margin-top:.85rem;display:flex;align-items:center;justify-content:center;gap:5px}
+
+/* SECTIONS */
+.section{margin-bottom:2.5rem}
+.section-label{font-size:11px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem}
+.section-title{font-size:22px;font-weight:600;color:var(--text);margin-bottom:.5rem}
+.section-sub{font-size:15px;color:var(--text-sec);line-height:1.6;margin-bottom:1.5rem}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.feat{background:var(--bg-sec);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem}
+.feat-ico{width:40px;height:40px;background:var(--green-light);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin-bottom:.85rem}
+.feat-ico i{font-size:20px;color:var(--green)}
+.feat h3{font-size:14px;font-weight:600;color:var(--text);margin-bottom:.35rem}
+.feat p{font-size:13px;color:var(--text-sec);line-height:1.5}
+
+/* DEPOIMENTOS */
+.depo{background:var(--bg-sec);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:.85rem}
+.stars{color:#BA7517;font-size:14px;margin-bottom:.65rem;letter-spacing:2px}
+.depo blockquote{font-size:14px;color:var(--text);line-height:1.6;font-style:italic;margin-bottom:.65rem}
+.depo cite{font-size:12px;color:var(--text-hint);font-style:normal}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--border);padding:1rem 0;cursor:pointer}
+.faq-item:last-child{border-bottom:none}
+.faq-q{font-size:15px;font-weight:500;color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-q i{font-size:18px;color:var(--text-hint);flex-shrink:0;transition:transform .2s}
+.faq-item.open .faq-q i{transform:rotate(180deg)}
+.faq-a{font-size:14px;color:var(--text-sec);line-height:1.6;margin-top:.65rem;display:none}
+.faq-item.open .faq-a{display:block}
+
+/* CTA BOTTOM */
+.cta-bottom{text-align:center;background:linear-gradient(160deg,#f0faf5,#fff);border:1px solid var(--green-light);border-radius:var(--radius-lg);padding:2.5rem 1.5rem;margin-bottom:2rem}
+.cta-bottom h2{font-size:22px;font-weight:600;color:var(--text);margin-bottom:.5rem}
+.cta-bottom p{font-size:15px;color:var(--text-sec);margin-bottom:1.5rem}
+
+/* FOOTER */
+footer{text-align:center;font-size:12px;color:var(--text-hint);padding:1.5rem 0 2rem;border-top:1px solid var(--border)}
+
+/* ===== CHECKOUT ===== */
+#checkout-page{display:none}
+.checkout-header{text-align:center;margin-bottom:1.75rem}
+.step-badge{display:inline-block;background:var(--green-light);color:var(--green-deeper);font-size:12px;font-weight:500;padding:4px 14px;border-radius:99px;margin-bottom:.75rem}
+.checkout-header h2{font-size:22px;font-weight:600;color:var(--text)}
+.checkout-header p{font-size:14px;color:var(--text-sec);margin-top:.35rem}
+.pix-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+.pix-amount{font-size:36px;font-weight:600;color:var(--green);margin-bottom:.25rem}
+.pix-sub{font-size:13px;color:var(--text-sec);margin-bottom:1.5rem}
+.pix-key-row{background:var(--bg-sec);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.85rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:1rem 0}
+.pix-key{font-size:17px;font-weight:600;color:var(--text);font-family:'Courier New',monospace;word-break:break-all}
+.copy-btn{background:var(--green-light);border:none;border-radius:var(--radius-sm);padding:8px 16px;font-size:13px;font-weight:500;color:var(--green-deeper);cursor:pointer;font-family:var(--font);white-space:nowrap;display:flex;align-items:center;gap:5px;transition:background .2s}
+.copy-btn:hover{background:var(--green-mid)}
+.how-steps{background:var(--bg-sec);border-radius:var(--radius-sm);padding:1rem;margin-top:.75rem;text-align:left}
+.how-steps p{font-size:13px;font-weight:600;color:var(--text);margin-bottom:.65rem}
+.how-steps ol{padding-left:1.25rem}
+.how-steps li{font-size:13px;color:var(--text-sec);padding:4px 0;line-height:1.5}
+.confirm-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow)}
+.confirm-card h3{font-size:16px;font-weight:600;color:var(--text);margin-bottom:.5rem}
+.confirm-card p{font-size:13px;color:var(--text-sec);margin-bottom:1rem}
+.inp{width:100%;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;font-size:15px;font-family:var(--font);color:var(--text);background:#fff;outline:none;margin-bottom:.85rem}
+.inp:focus{border-color:var(--green)}
+.confirm-btn{background:var(--green);color:#fff;border:none;border-radius:var(--radius);padding:14px;font-size:15px;font-weight:600;cursor:pointer;font-family:var(--font);width:100%;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.confirm-btn:hover{background:var(--green-dark)}
+.back-link{display:block;text-align:center;font-size:14px;color:var(--text-hint);cursor:pointer;margin-top:1rem;background:none;border:none;font-family:var(--font)}
+.back-link:hover{color:var(--text-sec)}
+.toast{font-size:13px;color:var(--green);text-align:center;min-height:20px;margin-top:.5rem;font-weight:500}
+
+/* ===== APP ===== */
+#app-page{display:none}
+.app-welcome{background:var(--green-light);border:1px solid var(--green-mid);border-radius:var(--radius);padding:1.25rem;text-align:center;margin-bottom:1.75rem}
+.app-welcome h2{font-size:17px;font-weight:600;color:var(--green-deeper)}
+.app-welcome p{font-size:14px;color:var(--green-dark);margin-top:.25rem}
+
+/* PROGRESS */
+.prog-bar{background:var(--bg-ter);border-radius:99px;height:5px;margin-bottom:2rem}
+.prog-fill{height:5px;border-radius:99px;background:var(--green);transition:width .4s ease}
+
+/* STEPS */
+.q-step{display:none}.q-step.active{display:block}
+.q-label{font-size:11px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem}
+.q-text{font-size:20px;font-weight:600;color:var(--text);margin-bottom:1.5rem;line-height:1.4}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:1.75rem}
+.opt{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem;cursor:pointer;transition:border-color .2s,background .2s,transform .1s}
+.opt:hover{border-color:var(--green);transform:translateY(-1px)}
+.opt.sel{border:2px solid var(--green);background:var(--green-light)}
+.opt.sel .oi,.opt.sel .ol,.opt.sel .od{color:var(--green-deeper)}
+.oi{font-size:22px;margin-bottom:8px;color:var(--text-hint);display:block}
+.ol{font-size:14px;font-weight:600;color:var(--text);display:block}
+.od{font-size:12px;color:var(--text-sec);margin-top:3px;display:block}
+.range-val{font-size:26px;font-weight:600;color:var(--green);margin-bottom:.65rem}
+.range-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--text-hint);margin-top:8px}
+input[type=range]{width:100%;accent-color:var(--green)}
+textarea{width:100%;min-height:90px;font-family:var(--font);font-size:14px;color:var(--text);background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;resize:vertical;outline:none}
+textarea:focus{border-color:var(--green)}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.btn-back{background:none;border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 22px;font-size:14px;cursor:pointer;color:var(--text-sec);font-family:var(--font)}
+.btn-next{background:var(--green);border:none;border-radius:var(--radius-sm);padding:10px 30px;font-size:14px;font-weight:600;color:#fff;cursor:pointer;font-family:var(--font);transition:background .2s}
+.btn-next:hover{background:var(--green-dark)}
+.btn-next:disabled{opacity:.4;cursor:not-allowed}
+.sc{font-size:13px;color:var(--text-hint)}
+
+/* RESULTADO */
+.res-section{display:none}.res-section.active{display:block}
+.ai-load{text-align:center;padding:4rem 1rem}
+.spin{font-size:36px;color:var(--green);animation:spin 1.5s linear infinite;display:inline-block;margin-bottom:1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-p{font-size:15px;color:var(--text-sec)}
+
+.res-header{text-align:center;margin-bottom:1.75rem}
+.res-badge{display:inline-block;background:var(--green-light);color:var(--green-deeper);font-size:12px;font-weight:500;padding:4px 14px;border-radius:99px;margin-bottom:.75rem}
+.res-title{font-size:22px;font-weight:600;color:var(--text)}
+.res-sub{font-size:14px;color:var(--text-sec);margin-top:.4rem}
+
+.tabs{display:flex;gap:2px;margin-bottom:1.5rem;background:var(--bg-sec);border:1px solid var(--border);border-radius:var(--radius-sm);padding:4px}
+.tab{flex:1;padding:9px 8px;font-size:13px;font-weight:500;cursor:pointer;color:var(--text-sec);border-radius:6px;text-align:center;transition:all .2s;border:none;background:none;font-family:var(--font)}
+.tab.active{background:#fff;color:var(--green);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+.idea-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.35rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.idea-hdr{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
+.idea-ico{width:44px;height:44px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.idea-title{font-size:16px;font-weight:600;color:var(--text)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.tag{font-size:11px;font-weight:500;padding:3px 9px;border-radius:99px}
+.tg{background:#EAF3DE;color:#3B6D11}.tb{background:#E6F1FB;color:#185FA5}.ta{background:#FAEEDA;color:#854F0B}.tr{background:#FCEBEB;color:#A32D2D}
+.idea-desc{font-size:14px;color:var(--text-sec);line-height:1.65;margin-bottom:10px}
+.expand-btn{background:none;border:none;font-size:13px;color:var(--green);cursor:pointer;padding:0;font-family:var(--font);font-weight:500}
+.detail{font-size:13px;color:var(--text-sec);line-height:1.6;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.detail strong{color:var(--text);font-weight:600}
+
+.plan-card{background:var(--bg-sec);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem;border:1px solid var(--border)}
+.plan-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:.65rem;display:flex;align-items:center;gap:7px}
+.plan-steps{list-style:none}
+.plan-steps li{font-size:14px;color:var(--text-sec);padding:5px 0;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.plan-steps li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);margin-top:7px;flex-shrink:0}
+
+.calc-box{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow)}
+.calc-title{font-size:16px;font-weight:600;color:var(--text);margin-bottom:1.25rem}
+.slider-row{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.slider-label{font-size:13px;color:var(--text-sec);min-width:155px}
+.slider-val{font-size:13px;font-weight:600;min-width:44px;text-align:right;color:var(--text)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:1.25rem 0}
+.metric{background:var(--bg-sec);border-radius:var(--radius-sm);padding:1rem}
+.metric-label{font-size:12px;color:var(--text-sec);margin-bottom:4px}
+.metric-val{font-size:20px;font-weight:600;color:var(--text)}
+.metric-val.green{color:var(--green)}
+.prog-track{background:var(--bg-ter);border-radius:99px;height:7px;flex:1}
+.prog-inner{height:7px;border-radius:99px;background:var(--green);transition:width .5s}
+
+.check-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.35rem;box-shadow:var(--shadow)}
+.mot-banner{background:var(--green-light);border-radius:var(--radius-sm);padding:1rem;text-align:center;margin-bottom:1.25rem}
+.mot-text{font-size:15px;font-weight:600;color:var(--green-deeper)}
+.mot-sub{font-size:13px;color:var(--green-dark);margin-top:.25rem}
+.ck-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+.ck-title{font-size:15px;font-weight:600;color:var(--text)}
+.ck-pct{font-size:13px;font-weight:600;color:var(--green)}
+.ck-list{list-style:none}
+.ck-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.ck-item:last-child{border-bottom:none}
+.ck-box{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--border-sec);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:background .2s,border-color .2s}
+.ck-box.done{background:var(--green);border-color:var(--green)}
+.ck-txt{font-size:14px;color:var(--text);line-height:1.5}
+.ck-txt.done{text-decoration:line-through;color:var(--text-hint)}
+
+.btns-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.75rem}
+.share-btn{background:var(--green);border:none;border-radius:var(--radius-sm);padding:12px 26px;font-size:14px;font-weight:600;color:#fff;cursor:pointer;font-family:var(--font);display:flex;align-items:center;gap:8px;transition:background .2s}
+.share-btn:hover{background:var(--green-dark)}
+.outline-btn{background:none;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 22px;font-size:14px;cursor:pointer;color:var(--text-sec);font-family:var(--font)}
+.share-toast{font-size:13px;color:var(--green);text-align:center;margin-top:.65rem;min-height:18px;font-weight:500}
+
+@media(max-width:500px){
+  .hero h1{font-size:22px}
+  .price-new{font-size:32px}
+  .tabs{flex-wrap:wrap}
+  .tab{font-size:12px;padding:8px 4px}
+  .slider-label{min-width:120px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo-txt">Renda<span>Extra</span></div>
+    <div class="badge-nav"><i class="ti ti-robot" style="font-size:12px;margin-right:3px"></i>Powered by IA</div>
+  </div>
+</div>
+
+<!-- ===== PÁGINA DE VENDAS ===== -->
+<div id="sales-page">
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-badge"><i class="ti ti-sparkles" style="font-size:13px"></i> Mais de 200 pessoas já transformaram sua renda</div>
+    <h1>Descubra como ganhar <span>renda extra</span> do jeito certo para o seu perfil</h1>
+    <p>Responda um questionário rápido e receba um plano personalizado com ideias reais, calculadora de metas e checklist de primeiros passos — tudo feito por inteligência artificial para a sua realidade.</p>
+    <div class="price-wrap">
+      <div class="price-old">De R$ 97,00</div>
+      <div class="price-new">R$ 29,00</div>
+      <div class="price-desc">Acesso completo e vitalício</div>
+    </div>
+    <br>
+    <button class="cta" onclick="goCheckout()"><i class="ti ti-lock" style="font-size:16px"></i> Quero meu plano por R$ 29</button>
+    <div class="guarantee"><i class="ti ti-shield-check" style="font-size:15px;color:var(--green)"></i> Garantia de 7 dias — satisfação ou seu dinheiro de volta</div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">O que você recebe</div>
+    <div class="section-title">Tudo que você precisa para começar</div>
+    <div class="feat-grid">
+      <div class="feat"><div class="feat-ico"><i class="ti ti-bulb"></i></div><h3>4 ideias personalizadas</h3><p>Sugestões feitas para o seu perfil, habilidades e tempo disponível.</p></div>
+      <div class="feat"><div class="feat-ico"><i class="ti ti-calendar"></i></div><h3>Plano de 30 dias</h3><p>Passo a passo semanal para você sair do zero e começar a ganhar.</p></div>
+      <div class="feat"><div class="feat-ico"><i class="ti ti-calculator"></i></div><h3>Calculadora de metas</h3><p>Simule quanto pode ganhar ajustando dias, horas e valor por hora.</p></div>
+      <div class="feat"><div class="feat-ico"><i class="ti ti-checklist"></i></div><h3>Checklist de início</h3><p>Lista prática das primeiras tarefas para você já começar hoje.</p></div>
+      <div class="feat"><div class="feat-ico"><i class="ti ti-robot"></i></div><h3>IA 100% personalizada</h3><p>Cada plano é único, gerado na hora pela inteligência artificial.</p></div>
+      <div class="feat"><div class="feat-ico"><i class="ti ti-infinity"></i></div><h3>Acesso vitalício</h3><p>Use quantas vezes quiser, refaça o questionário sempre que precisar.</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Depoimentos</div>
+    <div class="section-title">O que dizem quem já usou</div>
+    <div class="depo">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Nunca imaginei que em 2 semanas eu já estaria vendendo marmitas pelo bairro. O plano foi certinho pro meu perfil, sem enrolação."</blockquote>
+      <cite>Rosangela M. — São Paulo, SP</cite>
+    </div>
+    <div class="depo">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Sou motorista de app e usava o tempo livre sem fazer nada. A IA sugeriu que eu ofereça entrega de encomendas no trajeto. Já ganho R$600 a mais por mês."</blockquote>
+      <cite>Marcos T. — Belo Horizonte, MG</cite>
+    </div>
+    <div class="depo">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Tenho 58 anos e achei que não tinha mais jeito. O app reconheceu minha experiência com costura e me deu um caminho claro. Hoje costurei uniformes para uma escola."</blockquote>
+      <cite>Iraci F. — Fortaleza, CE</cite>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Dúvidas</div>
+    <div class="section-title">Perguntas frequentes</div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Como funciona após o pagamento? <i class="ti ti-chevron-down"></i></div><div class="faq-a">Assim que você confirmar o pagamento via Pix, o app abre imediatamente. Não precisa baixar nada — funciona direto no navegador do seu celular.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Funciona para qualquer pessoa? <i class="ti ti-chevron-down"></i></div><div class="faq-a">Sim. O questionário identifica seu perfil real — seja você dona de casa, aposentado, jovem ou quem trabalha o dia todo. As sugestões são sempre adaptadas à sua realidade.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Precisa ter faculdade ou habilidades especiais? <i class="ti ti-chevron-down"></i></div><div class="faq-a">Não. O app funciona para todos os níveis de escolaridade e habilidade. Até quem não tem experiência nenhuma recebe sugestões práticas para começar do zero.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Posso usar mais de uma vez? <i class="ti ti-chevron-down"></i></div><div class="faq-a">Sim, pode refazer o questionário quantas vezes quiser. Ótimo para quando sua situação mudar e você quiser novas ideias.</div></div>
+    <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">E se eu não ficar satisfeito? <i class="ti ti-chevron-down"></i></div><div class="faq-a">Você tem 7 dias de garantia total. Se não gostou, é só entrar em contato e devolvemos 100% do seu dinheiro sem perguntas.</div></div>
+  </div>
+
+  <div class="cta-bottom">
+    <h2>Pronto para mudar sua situação financeira?</h2>
+    <p>Por menos do que uma pizza, você recebe um plano feito para você.</p>
+    <button class="cta" onclick="goCheckout()"><i class="ti ti-bolt" style="font-size:16px"></i> Começar agora por R$ 29</button>
+  </div>
+
+  <footer>
+    <p>© 2025 Renda Extra IA · Todos os direitos reservados</p>
+    <p style="margin-top:4px">Chave Pix: 09000185505 · Garantia de 7 dias</p>
+  </footer>
+
+</div>
+</div>
+
+<!-- ===== CHECKOUT ===== -->
+<div id="checkout-page">
+<div class="wrap">
+
+  <div class="checkout-header">
+    <div class="step-badge"><i class="ti ti-lock" style="font-size:12px;margin-right:3px"></i>Pagamento seguro via Pix</div>
+    <h2>Finalize seu pedido</h2>
+    <p>Pix aprovado em segundos — acesso liberado imediatamente</p>
+  </div>
+
+  <div class="pix-card">
+    <div style="text-align:center">
+      <div style="font-size:13px;color:var(--text-sec);margin-bottom:4px">Valor a pagar</div>
+      <div class="pix-amount">R$ 29,00</div>
+      <div class="pix-sub">Plano Renda Extra — acesso vitalício</div>
+    </div>
+    <div style="font-size:13px;font-weight:600;color:var(--text-sec);margin-bottom:6px">Chave Pix (telefone):</div>
+    <div class="pix-key-row">
+      <div class="pix-key" id="pix-key-txt">09000185505</div>
+      <button class="copy-btn" onclick="copyPix()"><i class="ti ti-copy" style="font-size:14px"></i> Copiar</button>
+    </div>
+    <div class="toast" id="pix-toast"></div>
+    <div class="how-steps">
+      <p>Como pagar:</p>
+      <ol>
+        <li>Abra o app do seu banco e vá em Pix</li>
+        <li>Escolha "Pix copia e cola" ou "Pagar com chave"</li>
+        <li>Cole ou digite a chave: <strong>09000185505</strong></li>
+        <li>Digite o valor de <strong>R$ 29,00</strong> e confirme</li>
+        <li>Volte aqui e clique em "Já paguei"</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="confirm-card">
+    <h3>Confirme seu pagamento</h3>
+    <p>Digite seu nome para liberar o acesso imediatamente:</p>
+    <input class="inp" type="text" id="buyer-name" placeholder="Seu nome completo">
+    <button class="confirm-btn" onclick="confirmPayment()"><i class="ti ti-check" style="font-size:16px"></i> Já paguei — liberar meu acesso</button>
+    <button class="back-link" onclick="goSales()">← Voltar para a página de vendas</button>
+  </div>
+
+</div>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app-page">
+<div class="wrap">
+
+  <div class="app-welcome">
+    <h2 id="welcome-name">Acesso liberado!</h2>
+    <p>Responda o questionário abaixo para receber seu plano personalizado</p>
+  </div>
+
+  <div id="quiz-area">
+    <div class="prog-bar"><div class="prog-fill" id="prog" style="width:9%"></div></div>
+
+    <div class="q-step active" id="s1">
+      <div class="q-label">1 de 11</div><div class="q-text">Quanto tempo você tem disponível por dia?</div>
+      <div class="opts">
+        <div class="opt" data-s="1" data-v="pouco"><span class="oi"><i class="ti ti-clock"></i></span><span class="ol">Menos de 1h</span><span class="od">Bem pouco tempo</span></div>
+        <div class="opt" data-s="1" data-v="medio"><span class="oi"><i class="ti ti-clock-hour-4"></i></span><span class="ol">1 a 3h por dia</span><span class="od">Tempo moderado</span></div>
+        <div class="opt" data-s="1" data-v="bastante"><span class="oi"><i class="ti ti-calendar-time"></i></span><span class="ol">Mais de 3h</span><span class="od">Bastante disponível</span></div>
+        <div class="opt" data-s="1" data-v="fds"><span class="oi"><i class="ti ti-calendar-week"></i></span><span class="ol">Fins de semana</span><span class="od">Só nos finais</span></div>
+      </div>
+      <div class="nav"><div></div><button class="btn-next" id="n1" disabled onclick="nxt(1)">Próximo →</button></div>
+    </div>
+
+    <div class="q-step" id="s2">
+      <div class="q-label">2 de 11</div><div class="q-text">Qual é sua escolaridade?</div>
+      <div class="opts">
+        <div class="opt" data-s="2" data-v="fund"><span class="oi"><i class="ti ti-school"></i></span><span class="ol">Ensino fundamental</span><span class="od">Até o 9º ano</span></div>
+        <div class="opt" data-s="2" data-v="med"><span class="oi"><i class="ti ti-certificate"></i></span><span class="ol">Ensino médio</span><span class="od">Completo ou cursando</span></div>
+        <div class="opt" data-s="2" data-v="sup"><span class="oi"><i class="ti ti-building-community"></i></span><span class="ol">Ensino superior</span><span class="od">Graduação ou pós</span></div>
+        <div class="opt" data-s="2" data-v="tec"><span class="oi"><i class="ti ti-tool"></i></span><span class="ol">Curso técnico</span><span class="od">Formação profissionalizante</span></div>
+      </div>
+      <div class="nav"><button class="btn-back" onclick="bck(2)">← Voltar</button><span class="sc">2/11</span><button class="btn-next" id="n2" disabled onclick="nxt(2)">Próximo →</button></div>
+    </div>
+
+    <div class="q-step" id="s3">
+      <div class="q-label">3 de 11</div><div class="q-text">Qual sua principal habilidade?</div>
+      <div class="opts">
+        <div class="opt" data-s="3" data-v="manual"><span class="oi"><i class="ti ti-hammer"></i></span><span class="ol">Trabalho manual</span><span class="od">Costura, marcenaria</span></div>
+        <div class="opt" data-s="3" data-v="culin"><span class="oi"><i class="ti ti-tools-kitchen-2"></i></span><span class="ol">Culinária</span><span class="od">Cozinhar, confeitaria</span></div>
+        <div class="opt" data-s="3" data-v="digital"><span class="oi"><i class="ti ti-device-laptop"></i></span><span class="ol">Digital</span><span class="od">Redes sociais, design</span></div>
+        <div class="opt" data-s="3" data-v="cuid"><span class="oi"><i class="ti ti-heart-handshake"></i></span><span class="ol">Cuidados</span><span class="od">Crianças, idosos, pets</span></div>
+        <div class="opt" data-s="3" data-v="vendas"><span class="oi"><i class="ti ti-speakerphone"></i></span><span class="ol">Vendas</span><span class="od">Negociar, atender</span></div>
+        <div class="opt" data-s="3" data-v="educ"><span class="oi"><i class="ti ti-book"></i></span><span class="ol">Ensino</span><span class="od">Dar aulas, tutoriar</span></div>
+      </div>
+      <div class="nav"><button class="btn-back" onclick="bck(3)">← Voltar</button><span class="sc">3/11</span><button class="btn-next" id="n3" disabled onclick="nxt(3)">Próximo →</button></div>
+    </div>
+
+    <div class="q-step" id="s4">
+      <div class="q-label">4 de 11</div><div class="q-text">Quanto você quer ganhar por mês?</div>
+      <div class="range-val" id="vr">R$ 500</div>
+      <input type="range" min="200" max="5000" step="100" value="500" id="rr" oninput="updR(this.value)">
+      <div class="range-labels"><span>R$ 200</span><span>R$ 5.000+</span></div>
+      <div class="nav" style="margin-top:1.75rem"><button class="btn-back" onclick="bck(4)">← Voltar</button><span class="sc">4/11</span><button class="btn-next" id="n4" onclick="nxt(4)">Próximo →</button></div>
+    </div>
+
+    <div class="q-step" id="s5">
+      <div class="q-label">5 de 11</div><div class="q-text">Tem capital para investir?</div>
+      <div class="opts">
+        <div class="opt" data-s="5" data-v="zero"><span class="oi"><i class="ti ti-cash-off"></i></span><span class="ol">Sem investimento</span><span class="od">Começar do zero</span></div>
+        <div class="opt" data-s="5" data-v="pouco"><span class="oi"><i class="ti ti-pig-money"></i></span><span class="ol">Até R$ 300</span><span class="od">Valor pequeno</span></div>
+        <div class="opt" data-s="5" data-v="med"><span class="oi"><i class="ti ti-cash"></i></span><span class="ol">R$ 300 a R$ 1.000</span><span class="od">Capital médio</span></div>
+        <div class="opt" data-s="5" data-v="alto"><span class="oi"><i class="ti ti-currency-dollar"></i></span><span class="ol">Mais de R$ 1.000</span><span class="od">Tenho capital</span></div>
+      </div>
+      <div class="nav"><button class="btn-back" onclick="bck(5)">← Voltar</button><span class="sc">5/11</span><button class="btn-next" id="n5" disabled onclick="nxt(5)">Próximo →</button></div>
+    </div>
+
+    <div class="q-step" id="s6">
+      <div class="q-label">6 de 11</div><div class="q-text">Como prefere trabalhar?</div>
+      <div class="opts">
+        <div class="opt" data-s="6" data-v="casa"><span class="oi"><i class="ti ti-home"></i></span><span class="ol">De casa</span><span class="od">Remoto, online</span></div>
+        <div class="opt" data-s="6" data-v="rua"><span class="oi"><i class="ti ti-map-pin"></i></span><span class="ol">Na rua</span><span class="od">Saindo de casa</span></div>
+        <div class="opt" data-s="6" data-v="ambos"><span class="oi"><i class="ti ti-arrows-exchange"></i></span><span class="ol">Ambos</span><span class="od">Sem preferência</span></div>
+      </div>
+      <div class="nav"><button class="btn-back" onclick="bck(6)">← Voltar</button><span class="sc">6/11</span><button class="btn-next" id="n6" disabled onclick="nxt(6)">Próximo →</button></div>
+    </div>
+
+    <div class="q-step" id="s7">
+      <div class="q-label">7 de 11</div><div class="q-text">Tem acesso a smartphone com internet?</div>
+      <div class="opts">
+        <div class="opt" data-s="7" data-v="bom"><span class="oi"><i class="ti ti-wifi"></i></span><span class="ol">Boa internet</span><span class="od">Rápida e estável</span></div>
+        <div class="opt" data-s="7" data-v="bas"><span class="oi"><i class="ti ti-wifi-2"></i></span><span class="ol">Internet básica</span><span class="od">Às vezes lenta</span></div>
+        <div class="opt" data-s="7" data-v="nao"><span class="oi"><i class="ti ti-wifi-off"></i></span><span class="ol">Sem acesso regular</span><span class="od">Muito limitado</span></div>
+      </div>
+      <div class="nav"><button class="btn-back" onclick="bck(7)">← Voltar</button><span class="sc">7/11</span><button class="btn-next" id="n7" disabled onclick="nxt(7)">Próximo →</button></div>
+    </div>
+
+    <div class="q-step" id="s8">
+      <div class="q-label">8 de 11</div><div class="q-text">Qual é sua maior motivação?</div>
+      <div class="opts">
+        <div class="opt" data-s="8" data-v="div"><span class="oi"><i class="ti ti-receipt-2"></i></span><span class="ol">Pagar dívidas</span><span class="od">Quitar contas</span></div>
+        <div class="opt" data-s="8" data-v="res"><span class="oi"><i class="ti ti-shield-check"></i></span><span class="ol">Criar reserva</span><span class="od">Guardar para emergências</span></div>
+        <div class="opt" data-s="8" data-v="son"><span class="oi"><i class="ti ti-star"></i></span><span class="ol">Realizar um sonho</span><span class="od">Viagem, carro, casa</span></div>
+        <div class="opt" data-s="8" data-v="neg"><span class="oi"><i class="ti ti-rocket"></i></span><span class="ol">Montar negócio</span><span class="od">Ter minha empresa</span></div>
+        <div class="opt" data-s="8" data-v="comp"><span class="oi"><i class="ti ti-trending-up"></i></span><span class="ol">Complementar renda</span><span class="od">Melhorar padrão de vida</span></div>
+      </div>
+      <div class="nav"><button class="btn-back" onclick="bck(8)">← Voltar</button><span class="sc">8/11</span><button class="btn-next" id="n8" disabled onclick="nxt(8)">Próximo →</button></div>
+    </div>
+
+    <div class="q-step" id="s9">
+      <div class="q-label">9 de 11</div><div class="q-text">Já tentou renda extra antes?</div>
+      <div class="opts">
+        <div class="opt" data-s="9" data-v="nunca"><span class="oi"><i class="ti ti-mood-neutral"></i></span><span class="ol">Nunca tentei</span><span class="od">Primeira vez</span></div>
+        <div class="opt" data-s="9" data-v="nao_deu"><span class="oi"><i class="ti ti-mood-sad"></i></span><span class="ol">Tentei, não deu certo</span><span class="od">Tive dificuldades</span></div>
+        <div class="opt" data-s="9" data-v="sim"><span class="oi"><i class="ti ti-mood-smile"></i></span><span class="ol">Já ganho um pouco</span><span class="od">Quero aumentar</span></div>
+      </div>
+      <div class="nav"><button class="btn-back" onclick="bck(9)">← Voltar</button><span class="sc">9/11</span><button class="btn-next" id="n9" disabled onclick="nxt(9)">Próximo →</button></div>
+    </div>
+
+    <div class="q-step" id="s10">
+      <div class="q-label">10 de 11</div><div class="q-text">Qual sua faixa de idade?</div>
+      <div class="opts">
+        <div class="opt" data-s="10" data-v="jov"><span class="oi"><i class="ti ti-confetti"></i></span><span class="ol">Até 25 anos</span></div>
+        <div class="opt" data-s="10" data-v="adu"><span class="oi"><i class="ti ti-user"></i></span><span class="ol">26 a 40 anos</span></div>
+        <div class="opt" data-s="10" data-v="mei"><span class="oi"><i class="ti ti-user-star"></i></span><span class="ol">41 a 60 anos</span></div>
+        <div class="opt" data-s="10" data-v="sen"><span class="oi"><i class="ti ti-user-heart"></i></span><span class="ol">Acima de 60</span></div>
+      </div>
+      <div class="nav"><button class="btn-back" onclick="bck(10)">← Voltar</button><span class="sc">10/11</span><button class="btn-next" id="n10" disabled onclick="nxt(10)">Próximo →</button></div>
+    </div>
+
+    <div class="q-step" id="s11">
+      <div class="q-label">11 de 11</div><div class="q-text">Conte mais sobre você (opcional)</div>
+      <textarea id="extra" placeholder="Ex: sou mãe de dois filhos, moro no interior, tenho máquina de costura parada..."></textarea>
+      <div class="nav" style="margin-top:1rem"><button class="btn-back" onclick="bck(11)">← Voltar</button><span class="sc">11/11</span><button class="btn-next" id="n11" onclick="submitQ()">Gerar meu plano ✨</button></div>
+    </div>
+  </div>
+
+  <div class="res-section" id="res-section">
+    <div id="ai-load" class="ai-load">
+      <div class="spin"><i class="ti ti-refresh"></i></div>
+      <p class="load-p" id="load-txt">Analisando seu perfil...</p>
+    </div>
+    <div id="res-content" style="display:none">
+      <div class="res-header">
+        <div class="res-badge">Análise completa</div>
+        <div class="res-title" id="rtitle"></div>
+        <div class="res-sub" id="rsub"></div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('ideias')"><i class="ti ti-bulb" style="font-size:14px;margin-right:3px"></i>Ideias</button>
+        <button class="tab" onclick="showTab('plano')"><i class="ti ti-calendar" style="font-size:14px;margin-right:3px"></i>30 dias</button>
+        <button class="tab" onclick="showTab('calc')"><i class="ti ti-calculator" style="font-size:14px;margin-right:3px"></i>Calcular</button>
+        <button class="tab" onclick="showTab('check')"><i class="ti ti-checklist" style="font-size:14px;margin-right:3px"></i>Checklist</button>
+      </div>
+      <div class="tab-panel active" id="tab-ideias"><div id="ideas-box"></div></div>
+      <div class="tab-panel" id="tab-plano"><div id="plan-box"></div></div>
+      <div class="tab-panel" id="tab-calc">
+        <div class="calc-box">
+          <div class="calc-title">Calculadora da sua meta</div>
+          <div style="font-size:13px;color:var(--text-sec);margin-bottom:1rem">Meta: <strong id="c-meta" style="color:var(--text)">R$ 0</strong></div>
+          <div class="slider-row"><div class="slider-label">Dias por mês</div><input type="range" min="4" max="30" step="1" value="20" id="r-dias" oninput="calcMeta()" style="flex:1"><span class="slider-val" id="v-dias">20</span></div>
+          <div class="slider-row"><div class="slider-label">Horas por dia</div><input type="range" min="1" max="10" step="1" value="3" id="r-hrs" oninput="calcMeta()" style="flex:1"><span class="slider-val" id="v-hrs">3</span></div>
+          <div class="slider-row"><div class="slider-label">Valor por hora</div><input type="range" min="10" max="150" step="5" value="25" id="r-hora" oninput="calcMeta()" style="flex:1"><span class="slider-val" id="v-hora">R$25</span></div>
+          <div class="metrics">
+            <div class="metric"><div class="metric-label">Por mês</div><div class="metric-val green" id="c-mes">R$ 1.500</div></div>
+            <div class="metric"><div class="metric-label">Por semana</div><div class="metric-val" id="c-sem">R$ 375</div></div>
+            <div class="metric"><div class="metric-label">Meses p/ meta</div><div class="metric-val" id="c-meses">—</div></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-sec);margin-bottom:6px"><span>Progresso até a meta</span><span id="c-pct">0%</span></div>
+          <div class="prog-track"><div class="prog-inner" id="c-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-check">
+        <div class="check-card">
+          <div class="mot-banner"><div class="mot-text" id="mot-t">Seu progresso</div><div class="mot-sub" id="mot-s">Marque conforme for concluindo</div></div>
+          <div class="ck-header"><div class="ck-title">Checklist de início</div><div class="ck-pct" id="ck-pct">0%</div></div>
+          <div class="prog-track" style="margin-bottom:1rem"><div class="prog-inner" id="ck-bar" style="width:0%"></div></div>
+          <ul class="ck-list" id="ck-list"></ul>
+        </div>
+      </div>
+      <div class="btns-row">
+        <button class="share-btn" onclick="doShare()"><i class="ti ti-share"></i> Compartilhar meu plano</button>
+        <button class="outline-btn" onclick="restartApp()"><i class="ti ti-refresh"></i> Refazer</button>
+      </div>
+      <div class="share-toast" id="share-toast"></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+const A={};A['4']='500';
+let rData=null;const ck={};
+
+function show(id){['sales-page','checkout-page','app-page'].forEach(p=>document.getElementById(p).style.display='none');document.getElementById(id).style.display='block'}
+function goCheckout(){show('checkout-page');window.scrollTo(0,0)}
+function goSales(){show('sales-page');window.scrollTo(0,0)}
+
+function copyPix(){
+  navigator.clipboard&&navigator.clipboard.writeText('09000185505').then(()=>toast('pix-toast','Chave copiada! Cole no app do seu banco.',3000));
+}
+function toast(id,msg,dur){const t=document.getElementById(id);t.textContent=msg;setTimeout(()=>t.textContent='',dur)}
+
+function confirmPayment(){
+  const n=document.getElementById('buyer-name').value.trim();
+  if(!n){alert('Por favor, informe seu nome.');return}
+  show('app-page');
+  document.getElementById('welcome-name').textContent='Bem-vindo(a), '+n.split(' ')[0]+'! Acesso liberado.';
+  window.scrollTo(0,0);
+}
+
+function toggleFaq(el){el.classList.toggle('open')}
+
+document.querySelectorAll('.opt').forEach(c=>{
+  c.addEventListener('click',()=>{
+    const s=c.dataset.s;
+    document.querySelectorAll(`.opt[data-s="${s}"]`).forEach(x=>x.classList.remove('sel'));
+    c.classList.add('sel');A[s]=c.dataset.v;
+    const b=document.getElementById('n'+s);if(b)b.disabled=false;
+  });
+});
+
+function updR(v){A['4']=v;document.getElementById('vr').textContent='R$ '+parseInt(v).toLocaleString('pt-BR')}
+function updProg(s){document.getElementById('prog').style.width=(s/11*100)+'%'}
+function nxt(s){document.getElementById('s'+s).classList.remove('active');const n=s+1;if(n<=11){document.getElementById('s'+n).classList.add('active');updProg(n);window.scrollTo(0,0)}}
+function bck(s){document.getElementById('s'+s).classList.remove('active');document.getElementById('s'+(s-1)).classList.add('active');updProg(s-1);window.scrollTo(0,0)}
+
+const lm=['Analisando seu perfil...','Identificando oportunidades...','Calculando potencial de ganho...','Montando seu plano personalizado...'];
+function submitQ(){
+  document.getElementById('quiz-area').style.display='none';
+  document.getElementById('res-section').classList.add('active');
+  document.getElementById('ai-load').style.display='block';
+  document.getElementById('res-content').style.display='none';
+  let mi=0;const iv=setInterval(()=>{mi=(mi+1)%lm.length;document.getElementById('load-txt').textContent=lm[mi]},2000);
+  callAI(iv);
+}
+
+const m1={pouco:'menos de 1h/dia',medio:'1 a 3h/dia',bastante:'mais de 3h/dia',fds:'fins de semana'};
+const m2={fund:'fundamental',med:'médio',sup:'superior',tec:'técnico'};
+const m3={manual:'trabalho manual',culin:'culinária',digital:'digital',cuid:'cuidados com pessoas',vendas:'vendas',educ:'ensino'};
+const m5={zero:'sem capital',pouco:'até R$300',med:'R$300-R$1000',alto:'mais de R$1000'};
+const m6={casa:'de casa',rua:'presencial',ambos:'sem preferência'};
+const m7={bom:'boa internet',bas:'internet básica',nao:'sem internet'};
+const m8={div:'pagar dívidas',res:'criar reserva',son:'realizar sonho',neg:'montar negócio',comp:'complementar renda'};
+const m9={nunca:'nunca tentou',nao_deu:'tentou mas não deu certo',sim:'já tem renda extra'};
+const m10={jov:'até 25',adu:'26-40',mei:'41-60',sen:'acima de 60'};
+
+function buildP(){
+  const ex=document.getElementById('extra').value;
+  return`Você é consultor de renda extra para brasileiros. Analise e gere JSON.\n\nPerfil: tempo=${m1[A['1']]||'?'}, escolaridade=${m2[A['2']]||'?'}, habilidade=${m3[A['3']]||'?'}, meta=R$${parseInt(A['4']||500).toLocaleString('pt-BR')}/mês, capital=${m5[A['5']]||'?'}, local=${m6[A['6']]||'?'}, internet=${m7[A['7']]||'?'}, motivo=${m8[A['8']]||'?'}, experiência=${m9[A['9']]||'?'}, idade=${m10[A['10']]||'?'}${ex?', info extra: '+ex:''}\n\nRetorne APENAS JSON válido sem markdown:\n{"titulo":"frase motivadora max 10 palavras","subtitulo":"encorajamento max 18 palavras","ideias":[{"titulo":"nome","icone":"ti-scissors","descricao":"2 frases motivadoras","ganho":"R$X a R$Y/mês","tempo":"X dias","dificuldade":"Fácil","como_comecar":"3 passos simples"}],"plano":[{"semana":"Semana 1","acoes":["ação1","ação2","ação3"]},{"semana":"Semana 2","acoes":["ação1","ação2"]},{"semana":"Semana 3","acoes":["ação1","ação2"]},{"semana":"Semana 4","acoes":["ação1","ação2"]}],"checklist":["tarefa1","tarefa2","tarefa3","tarefa4","tarefa5","tarefa6","tarefa7"],"frase":"frase motivacional curta"}\n\nGere 4 ideias adaptadas ao perfil real. Se sem internet, não sugira digital.`;
+}
+
+async function callAI(iv){
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:buildP()}]})});
+    const d=await r.json();
+    const t=d.content.map(i=>i.text||'').join('');
+    const p=JSON.parse(t.replace(/```json|```/g,'').trim());
+    clearInterval(iv);renderAll(p);
+  }catch(e){clearInterval(iv);document.getElementById('load-txt').textContent='Erro ao gerar. Recarregue e tente novamente.'}
+}
+
+function renderAll(d){
+  rData=d;
+  document.getElementById('rtitle').textContent=d.titulo||'Suas oportunidades';
+  document.getElementById('rsub').textContent=d.subtitulo||'';
+  document.getElementById('c-meta').textContent='R$ '+parseInt(A['4']||500).toLocaleString('pt-BR');
+  const bgC=['#E1F5EE','#E6F1FB','#FAEEDA','#FCEBEB'];
+  const ic=['#0F6E56','#185FA5','#854F0B','#A32D2D'];
+  const ib=document.getElementById('ideas-box');ib.innerHTML='';
+  (d.ideias||[]).forEach((idea,i)=>{
+    const dv=document.createElement('div');dv.className='idea-card';
+    dv.innerHTML=`<div class="idea-hdr"><div class="idea-ico" style="background:${bgC[i]}"><i class="ti ${idea.icone||'ti-coin'}" style="color:${ic[i]};font-size:22px"></i></div><div style="flex:1"><div class="idea-title">${idea.titulo}</div><div class="tags"><span class="tag tg">${idea.ganho}</span><span class="tag tb">Início: ${idea.tempo}</span><span class="tag ${idea.dificuldade==='Fácil'?'tg':idea.dificuldade==='Difícil'?'tr':'ta'}">${idea.dificuldade}</span></div></div></div><div class="idea-desc">${idea.descricao}</div><div class="detail" id="det${i}" style="display:none"><strong>Como começar:</strong> ${idea.como_comecar}</div><button class="expand-btn" onclick="tog(${i},this)">Ver como começar ↓</button>`;
+    ib.appendChild(dv);
+  });
+  const pb=document.getElementById('plan-box');pb.innerHTML='';
+  (d.plano||[]).forEach(w=>{
+    const dv=document.createElement('div');dv.className='plan-card';
+    dv.innerHTML=`<div class="plan-title"><i class="ti ti-calendar" style="font-size:15px;color:var(--green)"></i>${w.semana}</div><ul class="plan-steps">${(w.acoes||[]).map(a=>`<li>${a}</li>`).join('')}</ul>`;
+    pb.appendChild(dv);
+  });
+  const cl=document.getElementById('ck-list');cl.innerHTML='';
+  (d.checklist||[]).forEach((t,i)=>{
+    const li=document.createElement('li');li.className='ck-item';
+    li.innerHTML=`<div class="ck-box" id="cb${i}"></div><div class="ck-txt" id="ct${i}">${t}</div>`;
+    li.addEventListener('click',()=>toggleCk(i,d.checklist.length));
+    cl.appendChild(li);
+  });
+  document.getElementById('mot-t').textContent=d.frase||'Você consegue!';
+  calcMeta();
+  document.getElementById('ai-load').style.display='none';
+  document.getElementById('res-content').style.display='block';
+  window.scrollTo(0,0);
+}
+
+function toggleCk(i,total){
+  ck[i]=!ck[i];
+  const cb=document.getElementById('cb'+i);const ct=document.getElementById('ct'+i);
+  if(ck[i]){cb.classList.add('done');cb.innerHTML='<i class="ti ti-check" style="font-size:13px;color:#fff"></i>';ct.classList.add('done')}
+  else{cb.classList.remove('done');cb.innerHTML='';ct.classList.remove('done')}
+  const done=Object.values(ck).filter(Boolean).length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('ck-pct').textContent=pct+'%';
+  document.getElementById('ck-bar').style.width=pct+'%';
+  if(pct===100){document.getElementById('mot-t').textContent='Parabéns! Tudo concluído!';document.getElementById('mot-s').textContent='Agora é hora de agir!'}
+  else if(pct>=50){document.getElementById('mot-t').textContent='Mais da metade! Continue!'}
+  else if(pct>0){document.getElementById('mot-t').textContent='Ótimo começo! Não pare agora!'}
+}
+
+function calcMeta(){
+  const d=parseInt(document.getElementById('r-dias').value);
+  const h=parseInt(document.getElementById('r-hrs').value);
+  const v=parseInt(document.getElementById('r-hora').value);
+  document.getElementById('v-dias').textContent=d;
+  document.getElementById('v-hrs').textContent=h;
+  document.getElementById('v-hora').textContent='R$'+v;
+  const mes=d*h*v;const sem=Math.round(mes/4);
+  const meta=parseInt(A['4']||500);
+  document.getElementById('c-mes').textContent='R$ '+mes.toLocaleString('pt-BR');
+  document.getElementById('c-sem').textContent='R$ '+sem.toLocaleString('pt-BR');
+  const mm=mes>0?Math.ceil(meta/mes):0;
+  document.getElementById('c-meses').textContent=mm<=1?'Menos de 1 mês':mm+' meses';
+  const pct=Math.min(100,Math.round(mes/meta*100));
+  document.getElementById('c-pct').textContent=pct+'%';
+  document.getElementById('c-bar').style.width=pct+'%';
+}
+
+function showTab(n){
+  document.querySelectorAll('.tab').forEach((t,i)=>{const ns=['ideias','plano','calc','check'];t.classList.toggle('active',ns[i]===n)});
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+n).classList.add('active');
+}
+function tog(i,b){const el=document.getElementById('det'+i);if(el.style.display==='none'){el.style.display='block';b.textContent='Fechar ↑'}else{el.style.display='none';b.textContent='Ver como começar ↓'}}
+
+function doShare(){
+  if(!rData)return;
+  const t=`Meu plano de renda extra (gerado por IA):\n\n${rData.titulo}\n\n${(rData.ideias||[]).map((i,n)=>`${n+1}. ${i.titulo} — ${i.ganho}`).join('\n')}\n\n${rData.frase}`;
+  navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast('share-toast','Copiado! Cole no WhatsApp ou onde quiser.',3000));
+}
+
+function restartApp(){
+  document.getElementById('res-section').classList.remove('active');
+  document.getElementById('quiz-area').style.display='block';
+  document.querySelectorAll('.q-step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s1').classList.add('active');
+  document.querySelectorAll('.opt').forEach(c=>c.classList.remove('sel'));
+  document.querySelectorAll('.btn-next').forEach(b=>{if(b.id!=='n4'&&b.id!=='n11')b.disabled=true});
+  document.getElementById('extra').value='';
+  updProg(1);Object.keys(A).forEach(k=>delete A[k]);A['4']='500';
+  document.getElementById('vr').textContent='R$ 500';document.getElementById('rr').value=500;
+  Object.keys(ck).forEach(k=>delete ck[k]);
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
